@@ -1,14 +1,14 @@
-import { ApiError } from "../../utils/AppError";
-import { asyncHandler } from "../../utils/AsyncHandler";
+import { ApiError } from "../utils/AppError.js";
+import { asyncHandler } from "../utils/AsyncHandler.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
-import { userModel } from "../models/user";
+import { userModel } from "../models/user.js";
 
 dotenv.config();
 
-export const login = asyncHandler(async (req, res) => {
-    const { email, password: enteredPassword } = req.body | {};
+const createLoginHandler = (requiredRole) => asyncHandler(async (req, res) => {
+    const { email, password: enteredPassword } = req.body ?? {};
 
     if (!email || !enteredPassword) {
         throw new ApiError(400, "Email and Password are required")
@@ -29,6 +29,10 @@ export const login = asyncHandler(async (req, res) => {
         throw new ApiError(401, "Invalid email or password")
     }
 
+    if (requiredRole && user.role !== requiredRole) {
+        throw new ApiError(403, "Administrator access required")
+    }
+
     const token = jwt.sign(
         { userId: user._id },
         process.env.JWT_SECRET_CODE,
@@ -40,11 +44,13 @@ export const login = asyncHandler(async (req, res) => {
         secure: false, // true in production with HTTPS
         sameSite: "lax",
         maxAge: 24 * 60 * 60 * 1000
-    })
+    });
 
     return res.status(200).json({
         status: true,
-        message: "Login Succesfully"
+        message: "Login successful."
     })
+});
 
-})
+export const login = createLoginHandler();
+export const adminLogin = createLoginHandler("admin");
