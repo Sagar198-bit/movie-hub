@@ -1,7 +1,7 @@
 // config/db.js
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
-
+import "dotenv/config";
 import { userModel } from "../models/user.js";
 export const connectDB = async () => {
     try {
