@@ -3,7 +3,7 @@ import { asyncHandler } from "../utils/AsyncHandler.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
-import { userModel } from "../models/user.js";
+import { userModel } from "../models/admin-models/user.js";
 
 dotenv.config();
 
