@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "../styles/addMovie.css";
-
+import { useCreateMovie } from "../hooks/useMovie";
 const initialMovie = {
   title: "",
   description: "",
@@ -14,7 +14,7 @@ export const AddMovie = () => {
   const [posterFile, setPosterFile] = useState(null);
   const [posterPreview, setPosterPreview] = useState("");
   const [posterError, setPosterError] = useState(false);
-
+  const { mutate: movieMutation, isPending } = useCreateMovie();
   useEffect(() => {
     return () => {
       if (posterPreview) {
@@ -40,12 +40,24 @@ export const AddMovie = () => {
     .map((genre) => genre.trim())
     .filter(Boolean);
 
+  const handleSubmit = (event) => {
+    event.preventDefault();
 
-  useEffect(() => {
-    console.log("Movie: ", movie)
-    console.log("Poster: ", posterFile)
-    console.log("Poster Preview: ", posterPreview)
-  }, [movie, posterFile, posterPreview])
+    if (!posterFile) {
+      setPosterError(true);
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("title", movie.title);
+    formData.append("description", movie.description);
+    formData.append("genre", movie.genre);
+    formData.append("releaseYear", movie.releaseYear);
+    formData.append("trailer", movie.trailerUrl);
+    formData.append("poster", posterFile);
+
+    movieMutation(formData);
+  };
 
   return (
     <main className="movie-editor">
@@ -83,7 +95,7 @@ export const AddMovie = () => {
         <div className="movie-editor__layout">
           <form
             className="movie-editor__form"
-            onSubmit={(event) => event.preventDefault()}
+            onSubmit={handleSubmit}
           >
             <section className="movie-editor__section">
               <div className="movie-editor__section-heading">
@@ -173,7 +185,10 @@ export const AddMovie = () => {
                     className="movie-editor__upload"
                     htmlFor="poster-upload"
                   >
-                    <span className="movie-editor__upload-icon" aria-hidden="true">
+                    <span
+                      className="movie-editor__upload-icon"
+                      aria-hidden="true"
+                    >
                       <svg viewBox="0 0 24 24" fill="none">
                         <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" />
                         <path d="M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" />
@@ -187,7 +202,9 @@ export const AddMovie = () => {
                     </span>
                     <span className="movie-editor__browse">Browse</span>
                   </label>
-                  <small>Image files only. The poster appears in the preview.</small>
+                  <small>
+                    Image files only. The poster appears in the preview.
+                  </small>
                 </div>
 
                 <label className="movie-editor__field movie-editor__field--full">
@@ -204,10 +221,16 @@ export const AddMovie = () => {
             </section>
 
             <div className="movie-editor__actions">
-              <p><b>*</b> Required field</p>
-              <button type="button" className="movie-editor__submit">
-                <span aria-hidden="true">＋</span>
-                Add movie
+              <p>
+                <b>*</b> Required field
+              </p>
+              <button
+                type="submit"
+                disabled={isPending}
+                className="movie-editor__submit"
+              >
+                <span aria-hidden="true">{isPending ? "…" : "＋"}</span>
+                {isPending ? "Uploading..." : "Add movie"}
               </button>
             </div>
           </form>
@@ -241,9 +264,7 @@ export const AddMovie = () => {
                 </div>
               )}
               {movie.releaseYear && (
-                <span className="movie-editor__year">
-                  {movie.releaseYear}
-                </span>
+                <span className="movie-editor__year">{movie.releaseYear}</span>
               )}
             </div>
 

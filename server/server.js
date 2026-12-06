@@ -1,8 +1,8 @@
 import "dotenv/config";
 import express from "express";
-
+import { movieRoutes } from "./src/routes/movieRoutes.js";
 import cors from "cors";
-import { authRoutes } from "./src/routes/authRoutes.js"
+import { authRoutes } from "./src/routes/authRoutes.js";
 import cookieParser from "cookie-parser";
 import { connectDB } from "./src/db/connection.js";
 import { notFound, errorHandler } from "./src/middleware/errorHandler.js";
@@ -23,6 +23,7 @@ app.use(cookieParser());
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 
 app.use("/api/auth", authRoutes);
+app.use("/api/movies", movieRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
