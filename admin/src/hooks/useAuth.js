@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { loginUser } from "../service/authService";
+import { loginUser, logoutUser } from "../service/authService";
 import { showError, showSuccess } from "../utils/toast";
 import { useNavigate } from "react-router-dom";
 
@@ -18,3 +18,20 @@ export const useLogin = () => {
     },
   });
 };
+
+
+export const useLogout = () => {
+  const navigate = useNavigate()
+
+  return useMutation({
+    mutationFn: logoutUser,
+    onSuccess: (data) => {
+      showSuccess("Logout Succesfully")
+      navigate("/")
+    },
+    onError: (error) => {
+      showError("Login failed:",
+        error.response?.data?.message || error.message,)
+    },
+  })
+}

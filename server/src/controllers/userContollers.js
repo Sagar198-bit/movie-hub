@@ -4,7 +4,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 import { userModel } from "../models/admin-models/user.js";
-
+import { cookieOptions } from "../utils/cookieOptions.js";
 dotenv.config();
 
 const createLoginHandler = (requiredRole) =>
@@ -50,6 +50,17 @@ const createLoginHandler = (requiredRole) =>
       message: "Login successful.",
     });
   });
+
+
+const logoutHandler = asyncHandler(async (req, res) => {
+  res.clearCookie("token", cookieOptions);
+  res.json({
+    success: true,
+    message: "Logged Out"
+  })
+})
+
+export const logout = logoutHandler()
 
 export const login = createLoginHandler();
 export const adminLogin = createLoginHandler("admin");

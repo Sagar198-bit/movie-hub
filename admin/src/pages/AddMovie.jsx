@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../styles/addMovie.css";
 import { useCreateMovie } from "../hooks/useMovie";
 const initialMovie = {
@@ -14,6 +14,7 @@ export const AddMovie = () => {
   const [posterFile, setPosterFile] = useState(null);
   const [posterPreview, setPosterPreview] = useState("");
   const [posterError, setPosterError] = useState(false);
+  const posterInputRef = useRef(null);
   const { mutate: movieMutation, isPending } = useCreateMovie();
   useEffect(() => {
     return () => {
@@ -56,7 +57,17 @@ export const AddMovie = () => {
     formData.append("trailer", movie.trailerUrl);
     formData.append("poster", posterFile);
 
-    movieMutation(formData);
+    movieMutation(formData, {
+      onSuccess: () => {
+        setMovie(initialMovie);
+        setPosterFile(null);
+        setPosterPreview("");
+        setPosterError(false);
+        if (posterInputRef.current) {
+          posterInputRef.current.value = "";
+        }
+      },
+    });
   };
 
   return (
@@ -70,6 +81,9 @@ export const AddMovie = () => {
             movie<span>hub</span>
           </span>
         </a>
+        <button className="movie-editor__logout" type="button">
+          Logout
+        </button>
         {/*<div className="movie-editor__breadcrumb" aria-label="Breadcrumb">
           <span>CATALOG</span>
           <span aria-hidden="true">/</span>
@@ -175,6 +189,7 @@ export const AddMovie = () => {
                   <span>Poster image</span>
                   <input
                     id="poster-upload"
+                    ref={posterInputRef}
                     className="movie-editor__file-input"
                     type="file"
                     accept="image/*"
