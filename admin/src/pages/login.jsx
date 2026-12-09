@@ -21,8 +21,6 @@ export const Login = () => {
     mutate(loginDetails)
   }
 
-
-
   return (
     <main className="admin-login">
       <section className="login-visual" aria-label="MovieHub administration">

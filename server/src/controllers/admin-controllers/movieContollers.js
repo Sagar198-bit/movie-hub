@@ -1,8 +1,13 @@
-import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
-import { asyncHandler } from "../utils/AsyncHandler.js";
-import { movieModel } from "../models/admin-models/movie.js";
-import { ApiError } from "../utils/appError.js";
-import { getYoutubeId } from "../utils/getYoutubeId.js";
+import { uploadToCloudinary } from "../../utils/uploadToCloudinary.js";
+import { asyncHandler } from "../../utils/AsyncHandler.js";
+import { movieModel } from "../../models/admin-models/movie.js";
+import { ApiError } from "../../utils/appError.js";
+import { getYoutubeId } from "../../utils/getYoutubeId.js";
+
+export const listMovies = asyncHandler(async (req, res) => {
+  const movies = await movieModel.find().sort({ createdAt: -1 }).lean();
+  return res.status(200).json({ success: true, data: movies });
+});
 
 export const createMovie = asyncHandler(async (req, res) => {
   const REQUIRED_FIELDS = [
