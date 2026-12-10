@@ -3,21 +3,27 @@ import { asyncHandler } from "../../utils/AsyncHandler.js"
 import { ApiError } from "../../utils/appError.js"
 import authModel from "../../models/client-models/auth.js";
 import bycrypt from "bcrypt"
-
-const registerController = asyncHandler(async (req, res) => {
+import dotenv from "dotenv";
+import jwt from "jsonwebtoken"
+dotenv.config();
+const registerController = asyncHandler(async (req, res, next) => {
 
     const SALT_ROUNDS = 10;
     const { name, email, password } = req.body ?? {}
     const REQUIRED_FILEDS = ["name", "email", "password"];
-    const MISSING_FILEDS = REQUIRED_FILEDS.filter((eachFiled) => {
-        const required = req.body
-        if (required?.[eachFiled].length === 0 || required?.[eachFiled] === "" || required?.[eachFiled] === undefined) {
-            return eachFiled
-        }
-    })
 
-    if (MISSING_FILEDS.length > 0) {
-        return ApiError(400, `This fileds are required ${MISSING_FILEDS}`)
+
+    const MISSING_FIELDS = REQUIRED_FILEDS.filter((field) => {
+        return !req.body?.[field]?.trim();
+    });
+
+    if (MISSING_FIELDS.length > 0) {
+        return next(
+            new ApiError(
+                400,
+                `These fields are required: ${MISSING_FIELDS.join(", ")}`
+            )
+        );
     }
 
     const hashedPassword = await bycrypt.hash(password, SALT_ROUNDS)
@@ -37,8 +43,11 @@ const registerController = asyncHandler(async (req, res) => {
         })
     }
 
-    const result = await authModel.create({ name, email, hashedPassword })
-
+    const result = await authModel.create({
+        name,
+        email,
+        password: hashedPassword
+    });
     if (result) {
         res.status(201).json({
             success: true,
@@ -52,7 +61,62 @@ const registerController = asyncHandler(async (req, res) => {
 })
 
 
-export const register = registerController
+const loginController = asyncHandler(async (req, res) => {
 
+    const { email, password } = req.body ?? {}
+
+    const REQUIRED_FIELDS = ["email", "password"]
+
+    const MISSING_FIELDS = REQUIRED_FIELDS.filter((eachFields) => {
+        return !req.body?.[eachFields]?.trim();
+    })
+    if (MISSING_FIELDS.length > 0) {
+        return next(
+            new ApiError(
+                400,
+                `These fields are required: ${MISSING_FIELDS.join(", ")}`
+            )
+        );
+    }
+
+
+    const user = await authModel.findOne({ email })
+
+    if (!user) {
+        throw new ApiError(400, "Customer Already Exist !!")
+    }
+
+    const isPasswordCorrect = await bycrypt.compare(password, user.password)
+
+    if (!isPasswordCorrect) {
+        return next(new ApiError(401, "Invalid email or password"));
+    }
+
+    const token = jwt.sign(
+        {
+            id: user._id,
+            email: user.email
+        },
+        process.env.JWT_SECRET_CODE_CLIENT_LOGIN
+    )
+
+
+    res.cookie("client-token", token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        maxAge: 24 * 60 * 60 * 1000
+    }).status(200).json({
+        success: true,
+        message: "Login Succesfully",
+        data: {
+            name: user.name
+        }
+    })
+})
+
+
+export const register = registerController
+export const login = loginController
 // export const loginController = async (req, res) => {
 // }

@@ -49,7 +49,7 @@ const createLoginHandler = (requiredRole) =>
     );
 
     // Store token in cookie
-    res.cookie("token", token, cookieOptions);
+    res.cookie("admin-token", token, cookieOptions);
 
     return res.status(200).json({
       status: true,
