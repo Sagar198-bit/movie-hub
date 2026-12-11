@@ -1,4 +1,3 @@
-
 import { ApiError } from "../../utils/appError.js";
 import { asyncHandler } from "../../utils/AsyncHandler.js";
 import bcrypt from "bcrypt";
@@ -44,7 +43,7 @@ const createLoginHandler = (requiredRole) =>
     // Generate JWT token
     const token = jwt.sign(
       { userId: user._id },
-      process.env.JWT_SECRET_CODE,
+      process.env.JWT_SECRET_CODE_ADMIN_LOGIN,
       { expiresIn: "1d" }
     );
 
@@ -54,7 +53,7 @@ const createLoginHandler = (requiredRole) =>
     return res.status(200).json({
       status: true,
       message: "Login successful.",
-      data: publicUser(user),
+
     });
   });
 

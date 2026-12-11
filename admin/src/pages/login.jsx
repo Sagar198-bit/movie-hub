@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useLogin } from "../hooks/useAuth";
 import { useState } from "react";
 export const Login = () => {
