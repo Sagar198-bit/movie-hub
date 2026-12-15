@@ -480,3 +480,92 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* MovieHub toast notifications */
+.movie-toast-container {
+  width: min(360px, calc(100vw - 32px));
+  padding: 16px;
+}
+
+.Toastify__toast-container--top-right {
+  top: 0;
+  right: 0;
+}
+
+.movie-toast {
+  min-height: 68px;
+  margin-bottom: 10px;
+  border: 1px solid #e3e3da;
+  border-left-width: 4px;
+  border-radius: 10px;
+  background: #fff;
+  color: #272a23;
+  box-shadow:
+    0 14px 32px rgba(27, 33, 26, 0.14),
+    0 3px 10px rgba(27, 33, 26, 0.08);
+  font-family: "Segoe UI", "Aptos", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  padding: 14px 42px 14px 12px;
+}
+
+.Toastify__toast--success {
+  border-left-color: #71805c;
+}
+
+.Toastify__toast--error {
+  border-left-color: #ae3e39;
+}
+
+.Toastify__toast--warning {
+  border-left-color: #c09a48;
+}
+
+.Toastify__toast--info {
+  border-left-color: #8a9279;
+}
+
+.Toastify__toast--success .Toastify__toast-icon svg {
+  fill: #71805c;
+}
+
+.Toastify__toast--error .Toastify__toast-icon svg {
+  fill: #ae3e39;
+}
+
+.Toastify__toast--warning .Toastify__toast-icon svg {
+  fill: #c09a48;
+}
+
+.Toastify__toast--info .Toastify__toast-icon svg {
+  fill: #6f7465;
+}
+
+.Toastify__close-button {
+  align-self: center;
+  color: #92948a;
+  opacity: 1;
+}
+
+.Toastify__close-button:hover {
+  color: #4a4e3b;
+}
+
+.movie-toast__progress {
+  height: 3px;
+  background: #dfc26d;
+  border-radius: 0 0 10px 10px;
+  opacity: 0.9;
+}
+
+@media (max-width: 480px) {
+  .movie-toast-container {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .movie-toast {
+    width: 100%;
+  }
+}

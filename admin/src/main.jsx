@@ -25,16 +25,19 @@ createRoot(document.getElementById("root")).render(
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <App />
-
         <ToastContainer
           position="top-right"
-          autoClose={3000}
+          autoClose={4000}
           hideProgressBar={false}
           newestOnTop={false}
           closeOnClick
           pauseOnHover
           draggable
-          theme="colored"
+          theme="light"
+          className="movie-toast-container"
+          toastClassName="movie-toast"
+          progressClassName="movie-toast__progress"
+          closeButton
         />
       </BrowserRouter>
     </QueryClientProvider>

@@ -61,7 +61,7 @@ const registerController = asyncHandler(async (req, res, next) => {
 })
 
 
-const loginController = asyncHandler(async (req, res) => {
+const loginController = asyncHandler(async (req, res, next) => {
 
     const { email, password } = req.body ?? {}
 
