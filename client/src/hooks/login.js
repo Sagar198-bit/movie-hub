@@ -1,17 +1,15 @@
-import { useMutation, } from "@tanstack/react-query";
-import { login } from "../service/register.api.js";
-import { showError, showSuccess } from "../../../admin/src/utils/toast.js";
-
-export const useRegister = () => {
+import { useMutation } from "@tanstack/react-query";
+import { login } from "../service/login.api.js";
+import { showSuccess, showError } from "../../../admin/src/utils/toast.js";
+export const useLogin = () => {
   return useMutation({
     mutationFn: login,
-
-    onSuccess: () => {
-      showSuccess("Login successfully");
+    onSuccess: (data) => {
+      showSuccess("Login Succesfully")
     },
-
     onError: (error) => {
-      showError(error?.response?.data?.message || "Login failed");
+      showError("Login failed:",
+        error.response?.data?.message || error.message,)
     },
   });
 };

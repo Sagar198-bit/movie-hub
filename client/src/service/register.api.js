@@ -7,5 +7,6 @@ export const register = async ({ name, email, password }) => {
     password,
   });
 
+  console.log("Response: ", res)
   return res.data;
 };

@@ -9,6 +9,7 @@ export default function LandingPage() {
         <Logo />
         <nav aria-label="Landing page navigation">
           <a className="header-link" href="#highlights">Explore</a>
+          <Link className="header-link" to="/login">Login</Link>
           <Link className="header-link" to="/register">Register</Link>
         </nav>
       </header>
