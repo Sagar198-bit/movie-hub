@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import { useState } from "react";
 import { useRegister } from "../hooks/register";
-
+import { useForm } from "react-hook-form"
 export default function RegisterPage() {
   const [loginDetails, setLoginDetails] = useState({
     name: "",
@@ -30,13 +30,11 @@ export default function RegisterPage() {
 
   const onSubmit = async (data) => {
 
-
     if (!loginDetails.name || !loginDetails.email || !loginDetails.password) {
       return;
     }
 
     registerMutation(loginDetails);
-
     reset();
   };
 

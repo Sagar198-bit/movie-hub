@@ -2,6 +2,7 @@
 import { asyncHandler } from "../../utils/AsyncHandler.js"
 import { ApiError } from "../../utils/appError.js"
 import authModel from "../../models/client-models/auth.js";
+import { cookieOptions } from "../../utils/cookieOptions.js";
 import bycrypt from "bcrypt"
 import dotenv from "dotenv";
 import jwt from "jsonwebtoken"
@@ -79,7 +80,6 @@ const loginController = asyncHandler(async (req, res, next) => {
         );
     }
 
-
     const user = await authModel.findOne({ email })
 
     if (!user) {
@@ -100,19 +100,12 @@ const loginController = asyncHandler(async (req, res, next) => {
         process.env.JWT_SECRET_CODE_CLIENT_LOGIN
     )
 
+    res.cookie("client-token", token, cookieOptions)
 
-    res.cookie("client-token", token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        maxAge: 24 * 60 * 60 * 1000
-    }).status(200).json({
-        success: true,
-        message: "Login Succesfully",
-        data: {
-            name: user.name
-        }
-    })
+    return res.status(200).json({
+        status: true,
+        message: "Login successful.",
+    });
 })
 
 

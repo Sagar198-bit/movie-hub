@@ -469,6 +469,7 @@ a {
 }
 
 .catalog-nav button,
+.catalog-nav a,
 .filter-bar button {
   padding: 0;
   border: 0;
@@ -480,17 +481,21 @@ a {
 }
 
 .catalog-nav button:hover,
+.catalog-nav a:hover,
 .catalog-nav button.active,
+.catalog-nav a.active,
 .filter-bar button:hover,
 .filter-bar button.active {
   color: #f4f0eb;
 }
 
-.catalog-nav button.active {
+.catalog-nav button.active,
+.catalog-nav a.active {
   position: relative;
 }
 
-.catalog-nav button.active::after {
+.catalog-nav button.active::after,
+.catalog-nav a.active::after {
   position: absolute;
   right: 0;
   bottom: -27px;
@@ -713,6 +718,15 @@ a {
 
 .filter-bar button {
   font-size: 10px;
+}
+
+.filter-bar span {
+  color: #85848b;
+  font-size: 10px;
+}
+
+.filter-bar span.active {
+  color: #f4f0eb;
 }
 
 .movie-row {
@@ -1106,7 +1120,12 @@ a {
     font-size: 10px;
   }
 
-  .catalog-nav button.active::after {
+  .catalog-nav a {
+    font-size: 10px;
+  }
+
+  .catalog-nav button.active::after,
+  .catalog-nav a.active::after {
     bottom: -22px;
   }
 

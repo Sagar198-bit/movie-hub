@@ -1,9 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Logo from "./Logo";
 import { useLogin } from "../hooks/login";
 
 export default function LoginPage() {
+  const navigate = useNavigate();
   const [loginDetails, setLoginDetails] = useState({
     email: "",
     password: "",
@@ -22,7 +23,9 @@ export default function LoginPage() {
   const handleSubmit = (event) => {
     event.preventDefault();
     if (!loginDetails.email || !loginDetails.password) return;
-    loginMutation(loginDetails);
+    loginMutation(loginDetails, {
+      onSuccess: () => navigate("/movies"),
+    });
   };
 
   return (
