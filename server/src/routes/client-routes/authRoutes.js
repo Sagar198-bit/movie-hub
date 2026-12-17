@@ -6,4 +6,5 @@ const authRoutes = express.Router();
 authRoutes.post("/register", register)
 authRoutes.post("/login", login)
 
+
 export { authRoutes }

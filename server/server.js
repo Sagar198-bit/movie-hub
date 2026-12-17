@@ -7,6 +7,8 @@ import cookieParser from "cookie-parser";
 import { connectDB } from "./src/db/connection.js";
 import { notFound, errorHandler } from "./src/middleware/errorHandler.js";
 import { authRoutes as adminAuthRoutes } from "./src/routes/admin-routes/authRoutes.js";
+import { authenticateUser } from "./src/middleware/authenticateUser.js";
+import { authenticUser } from "./src/routes/client-routes/authenticUserRoutes.js";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -27,7 +29,10 @@ app.use("/api/admin/auth", adminAuthRoutes);
 app.use("/api/admin/movies", movieRoutes);
 
 //client routes
-app.use("/api/client/auth", clientAuthRoutes)
+app.use("/api/client/auth", clientAuthRoutes);
+
+//authenticate user routes
+app.use("/api/auth", authenticateUser, authenticUser)
 
 app.use(notFound);
 app.use(errorHandler);

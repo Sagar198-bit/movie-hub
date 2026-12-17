@@ -1,4 +1,4 @@
-import axiosInstances from "../api/axiosInstance.js";
+import { axiosInstances } from "../api/axiosInstance.js";
 
 export const register = async ({ name, email, password }) => {
   const res = await axiosInstances.post("/register", {

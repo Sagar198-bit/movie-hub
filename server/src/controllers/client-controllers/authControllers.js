@@ -109,7 +109,5 @@ const loginController = asyncHandler(async (req, res, next) => {
 })
 
 
-export const register = registerController
-export const login = loginController
-// export const loginController = async (req, res) => {
-// }
+export const register = registerController;
+export const login = loginController;
