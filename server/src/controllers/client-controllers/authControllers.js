@@ -108,6 +108,19 @@ const loginController = asyncHandler(async (req, res, next) => {
     });
 })
 
+const logoutHandler = asyncHandler(async (req, res, next) => {
+    res.clearCookie("client-token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/"
+    });
+
+    return res.status(200).json({
+        status: true,
+        message: "Logout successfully"
+    });
+})
 
 export const register = registerController;
 export const login = loginController;

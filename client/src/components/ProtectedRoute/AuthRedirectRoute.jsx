@@ -10,9 +10,6 @@ export const AuthenticateUser = () => {
         error
     } = useAuthenticateUser();
 
-
-
-    // 1. Wait until API request completes
     if (isLoading) {
         return <div>Loading...</div>;
     }

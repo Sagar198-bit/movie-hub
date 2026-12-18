@@ -9,6 +9,8 @@ import { notFound, errorHandler } from "./src/middleware/errorHandler.js";
 import { authRoutes as adminAuthRoutes } from "./src/routes/admin-routes/authRoutes.js";
 import { authenticateUser } from "./src/middleware/authenticateUser.js";
 import { authenticUser } from "./src/routes/client-routes/authenticUserRoutes.js";
+import { getAllMovies } from "./src/controllers/client-controllers/getallMovies.js";
+import { movieRoutes as clientMovieRoutes } from "./src/routes/client-routes/getAllMovies.js";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -33,6 +35,9 @@ app.use("/api/client/auth", clientAuthRoutes);
 
 //authenticate user routes
 app.use("/api/auth", authenticateUser, authenticUser)
+
+//get all movies
+app.use("/api", clientMovieRoutes)
 
 app.use(notFound);
 app.use(errorHandler);

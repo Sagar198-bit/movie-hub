@@ -870,6 +870,7 @@ a {
 
 .empty-list {
   display: grid;
+  grid-column: 1 / -1;
   min-height: 145px;
   align-content: center;
   justify-items: center;

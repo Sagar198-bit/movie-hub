@@ -1,74 +1,21 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { getAllMovies } from "../service/movie.api.js";
 import Logo from "./Logo";
 
-const movies = [
-  {
-    title: "Dune: Part Two",
-    year: "2024",
-    genre: "Sci-Fi",
-    rating: "8.6",
-    poster:
-      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=600&q=85",
-  },
-  {
-    title: "The Grand Budapest Hotel",
-    year: "2014",
-    genre: "Comedy",
-    rating: "8.1",
-    poster:
-      "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=600&q=85",
-  },
-  {
-    title: "The Batman",
-    year: "2022",
-    genre: "Action",
-    rating: "7.8",
-    poster:
-      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=85",
-  },
-  {
-    title: "Interstellar",
-    year: "2014",
-    genre: "Sci-Fi",
-    rating: "8.7",
-    poster:
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=600&q=85",
-  },
-  {
-    title: "La La Land",
-    year: "2016",
-    genre: "Romance",
-    rating: "8.0",
-    poster:
-      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=600&q=85",
-  },
-  {
-    title: "The Green Knight",
-    year: "2021",
-    genre: "Fantasy",
-    rating: "6.6",
-    poster:
-      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=600&q=85",
-  },
-  {
-    title: "Arrival",
-    year: "2016",
-    genre: "Sci-Fi",
-    rating: "7.9",
-    poster:
-      "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=85",
-  },
-  {
-    title: "Into the Wild",
-    year: "2007",
-    genre: "Adventure",
-    rating: "8.0",
-    poster:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=85",
-  },
-];
-
 export const MovieDashboard = () => {
+  const {
+    data: movies = [],
+    isPending,
+    error,
+  } = useQuery({
+    queryKey: ["movies"],
+    queryFn: getAllMovies,
+  });
+  const hasNoMovies =
+    error?.response?.status === 404 ||
+    (!isPending && !error && movies.length === 0);
+
   return (
     <main className="catalog-page">
       <header className="catalog-header">
@@ -138,22 +85,54 @@ export const MovieDashboard = () => {
 
         <section className="movie-row" aria-labelledby="movie-list-heading">
           <div className="row-heading">
-            <h2 id="movie-list-heading">Popular picks</h2>
-            <span>8 MOVIES</span>
+            <h2 id="movie-list-heading">All movies</h2>
+            <span>{isPending ? "LOADING" : `${movies.length} MOVIES`}</span>
           </div>
           <div className="movie-grid">
-            {movies.map((movie) => (
-              <article className="movie-card" key={movie.title}>
-                <div className="poster-wrap">
-                  <img src={movie.poster} alt={`${movie.title} poster`} loading="lazy" />
-                  <span className="poster-play" aria-hidden="true">▶</span>
-                </div>
-                <div className="movie-card-info">
-                  <h3>{movie.title}</h3>
-                  <p>{movie.year}<span>·</span>{movie.genre}<span>·</span>★ {movie.rating}</p>
-                </div>
-              </article>
-            ))}
+            {isPending && (
+              <div className="empty-list" role="status">
+                <p>Loading movies...</p>
+              </div>
+            )}
+            {error && !hasNoMovies && (
+              <div className="empty-list" role="alert">
+                <p>Could not load movies.</p>
+                <small>Please try again later.</small>
+              </div>
+            )}
+            {hasNoMovies && (
+              <div className="empty-list">
+                <p>No movies available yet.</p>
+              </div>
+            )}
+            {!isPending &&
+              !error &&
+              movies.map((movie) => (
+                <article className="movie-card" key={movie._id}>
+                  <div className="poster-wrap">
+                    {movie.posterUrl && (
+                      <img
+                        src={movie.posterUrl}
+                        alt={`${movie.title} poster`}
+                        loading="lazy"
+                      />
+                    )}
+                    <span className="poster-play" aria-hidden="true">▶</span>
+                  </div>
+                  <div className="movie-card-info">
+                    <h3>{movie.title}</h3>
+                    <p>
+                      {movie.releaseYear || "Year unknown"}
+                      {movie.genre?.length > 0 && (
+                        <>
+                          <span>·</span>
+                          {movie.genre.join(", ")}
+                        </>
+                      )}
+                    </p>
+                  </div>
+                </article>
+              ))}
           </div>
         </section>
 
