@@ -10,7 +10,7 @@ import { authRoutes as adminAuthRoutes } from "./src/routes/admin-routes/authRou
 import { authenticateUser } from "./src/middleware/authenticateUser.js";
 import { authenticUser } from "./src/routes/client-routes/authenticUserRoutes.js";
 import { getAllMovies } from "./src/controllers/client-controllers/getallMovies.js";
-import { movieRoutes as clientMovieRoutes } from "./src/routes/client-routes/getAllMovies.js";
+import { movieRoutes as clientMovieRoutes } from "./src/routes/client-routes/movies.js";
 const app = express();
 const PORT = process.env.PORT || 5000;
 

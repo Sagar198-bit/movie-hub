@@ -10,6 +10,8 @@ export const AuthenticateUser = () => {
         error
     } = useAuthenticateUser();
 
+    console.log(isAuthenticate, isLoading, isError, error)
+
     if (isLoading) {
         return <div>Loading...</div>;
     }

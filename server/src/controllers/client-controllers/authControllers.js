@@ -6,6 +6,7 @@ import { cookieOptions } from "../../utils/cookieOptions.js";
 import bycrypt from "bcrypt"
 import dotenv from "dotenv";
 import jwt from "jsonwebtoken"
+
 dotenv.config();
 const registerController = asyncHandler(async (req, res, next) => {
 
@@ -109,12 +110,7 @@ const loginController = asyncHandler(async (req, res, next) => {
 })
 
 const logoutHandler = asyncHandler(async (req, res, next) => {
-    res.clearCookie("client-token", {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        path: "/"
-    });
+    res.clearCookie("client-token", cookieOptions);
 
     return res.status(200).json({
         status: true,
@@ -122,5 +118,32 @@ const logoutHandler = asyncHandler(async (req, res, next) => {
     });
 })
 
+export const getAccountDetails = asyncHandler(async (req, res) => {
+
+    const { id } = req.user;
+
+
+
+    if (!id) {
+        throw new ApiError(401, "Authentication required");
+    }
+
+    const account = await authModel
+        .findById(id)
+        .select("-password");
+
+    if (!account) {
+        throw new ApiError(404, "Account not found");
+    }
+
+    return res.status(200).json({
+        success: true,
+        message: "Account details fetched successfully",
+        data: account
+    });
+});
+
 export const register = registerController;
 export const login = loginController;
+export const logout = logoutHandler;
+export const accountDetails = getAccountDetails;

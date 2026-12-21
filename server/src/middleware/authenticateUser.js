@@ -12,6 +12,8 @@ export const authenticateUser = asyncHandler((req, res, next) => {
 
   const clientToken = req.cookies["client-token"]
 
+  console.log("client Token: ", clientToken)
+
   if (!clientToken) {
     throw new ApiError(401, "Authentication required.Please login first.")
   }

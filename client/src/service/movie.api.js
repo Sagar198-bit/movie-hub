@@ -11,3 +11,12 @@ export const getAllMovies = async () => {
 
   return response.data.data.result;
 };
+
+
+export const getMovieById = async (id) => {
+  const response = await axios.get(`${apiBaseUrl}/api/movies/${id}`, {
+    withCredentials: true,
+  })
+
+  return response.data.data;
+}

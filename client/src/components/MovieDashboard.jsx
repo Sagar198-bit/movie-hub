@@ -1,9 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import { getAllMovies } from "../service/movie.api.js";
 import Logo from "./Logo";
-
+// import { Link } from "react-router-dom";
+import { useLogOut } from "../hooks/logout.js";
+import { useAccount } from "../hooks/account.js";
 export const MovieDashboard = () => {
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
+  const accountMenuRef = useRef(null);
   const {
     data: movies = [],
     isPending,
@@ -15,6 +20,42 @@ export const MovieDashboard = () => {
   const hasNoMovies =
     error?.response?.status === 404 ||
     (!isPending && !error && movies.length === 0);
+
+
+  const { mutate: logOutMutation } = useLogOut(); // top level of the component
+  const {
+    data: accountResponse,
+    isLoading: isAccountLoading,
+  } = useAccount();
+  const accountDetails = accountResponse?.data;
+  const accountName = accountDetails?.name || accountDetails?.username || "Cinewave member";
+  const accountEmail = accountDetails?.email || "Email unavailable";
+  const accountInitial = accountName.trim().charAt(0).toUpperCase();
+
+  const handleLogout = (event) => {
+    event.preventDefault();
+    logOutMutation()
+  };
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (!accountMenuRef.current?.contains(event.target)) {
+        setIsAccountOpen(false);
+      }
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setIsAccountOpen(false);
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   return (
     <main className="catalog-page">
@@ -29,8 +70,41 @@ export const MovieDashboard = () => {
             <span aria-hidden="true">⌕</span>
             <input type="search" placeholder="Search movies" aria-label="Search movies" />
           </label>
-          <span className="user-avatar" aria-label="Your profile">C</span>
-          <Link className="logout-button" to="/">Sign out</Link>
+          <div className="account-menu" ref={accountMenuRef}>
+            <button
+              className="user-avatar"
+              type="button"
+              aria-label="Open account menu"
+              aria-expanded={isAccountOpen}
+              onClick={() => setIsAccountOpen((current) => !current)}
+            >
+              {isAccountLoading ? "..." : accountInitial}
+            </button>
+
+            {isAccountOpen && (
+              <div className="account-dropdown" role="menu">
+                <div className="account-dropdown-header">
+                  <span className="account-dropdown-avatar">
+                    {isAccountLoading ? "..." : accountInitial}
+                  </span>
+                  <div>
+                    <strong>{isAccountLoading ? "Loading account..." : accountName}</strong>
+                    <span>{isAccountLoading ? "Please wait" : accountEmail}</span>
+                  </div>
+                </div>
+                <div className="account-dropdown-divider" />
+                <button
+                  className="account-signout"
+                  type="button"
+                  role="menuitem"
+                  onClick={handleLogout}
+                >
+                  <span aria-hidden="true">↗</span>
+                  Sign out
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
@@ -108,7 +182,7 @@ export const MovieDashboard = () => {
             {!isPending &&
               !error &&
               movies.map((movie) => (
-                <article className="movie-card" key={movie._id}>
+                <Link to={`/movie/${movie._id}`} className="movie-card" key={movie._id}>
                   <div className="poster-wrap">
                     {movie.posterUrl && (
                       <img
@@ -131,7 +205,7 @@ export const MovieDashboard = () => {
                       )}
                     </p>
                   </div>
-                </article>
+                </Link>
               ))}
           </div>
         </section>

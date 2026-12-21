@@ -10,6 +10,6 @@ export const loginUser = async ({ email, password }) => {
 };
 
 export const logoutUser = async () => {
-  const response = await axiosInstances.post("/auth/admin/logout");
+  const response = await axiosInstances.post("/admin/auth/logout");
   return response.data;
 };

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/addMovie.css";
 import { useCreateMovie } from "../hooks/useMovie";
+import { useLogout } from "../hooks/useAuth";
 const initialMovie = {
   title: "",
   description: "",
@@ -15,6 +16,7 @@ export const AddMovie = () => {
   const [posterPreview, setPosterPreview] = useState("");
   const [posterError, setPosterError] = useState(false);
   const posterInputRef = useRef(null);
+  const { mutate: logoutMutation } = useLogout()
   const { mutate: movieMutation, isPending } = useCreateMovie();
   useEffect(() => {
     return () => {
@@ -70,6 +72,14 @@ export const AddMovie = () => {
     });
   };
 
+  const handleLogoout = (event) => {
+    event.preventDefault()
+
+
+    logoutMutation()
+
+  }
+
   return (
     <main className="movie-editor">
       <header className="movie-editor__topbar">
@@ -81,7 +91,7 @@ export const AddMovie = () => {
             movie<span>hub</span>
           </span>
         </a>
-        <button className="movie-editor__logout" type="button">
+        <button onClick={handleLogoout} className="movie-editor__logout" type="button">
           Logout
         </button>
         {/*<div className="movie-editor__breadcrumb" aria-label="Breadcrumb">

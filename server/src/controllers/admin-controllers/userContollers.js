@@ -59,7 +59,7 @@ const createLoginHandler = (requiredRole) =>
 
 // Logout handler
 export const logout = asyncHandler(async (req, res) => {
-  res.clearCookie("token", cookieOptions);
+  res.clearCookie("admin-token", cookieOptions);
 
   return res.status(200).json({
     success: true,

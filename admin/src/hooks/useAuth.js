@@ -19,7 +19,6 @@ export const useLogin = () => {
   });
 };
 
-
 export const useLogout = () => {
   const navigate = useNavigate()
 
@@ -30,8 +29,9 @@ export const useLogout = () => {
       navigate("/")
     },
     onError: (error) => {
-      showError("Login failed:",
+      showError("Logout failed:",
         error.response?.data?.message || error.message,)
     },
   })
 }
+
